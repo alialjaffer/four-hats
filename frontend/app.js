@@ -22,6 +22,10 @@ function showStatus(message, isError = false) {
   statusMessage.classList.toggle("error", isError);
 }
 
+function checkboxLabel(title, done) {
+  return done ? `Mark ${title} as not done` : `Mark ${title} as done`;
+}
+
 function renderTasks(tasks) {
   taskList.replaceChildren();
 
@@ -33,7 +37,7 @@ function renderTasks(tasks) {
     item.className = task.done ? "task done" : "task";
     checkbox.type = "checkbox";
     checkbox.checked = task.done;
-    checkbox.setAttribute("aria-label", `Mark ${task.title} as done`);
+    checkbox.setAttribute("aria-label", checkboxLabel(task.title, task.done));
     title.textContent = task.title;
 
     checkbox.addEventListener("change", async () => {
