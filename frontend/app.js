@@ -9,13 +9,12 @@ async function request(path, options = {}) {
     signal: AbortSignal.timeout(10000),
     ...options,
   });
-  const result = await response.json();
-
   if (!response.ok) {
-    throw new Error(result.error || `Request failed (${response.status})`);
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result?.error || `Request failed (${response.status})`);
   }
 
-  return result;
+  return response.json();
 }
 
 function showStatus(message, isError = false) {
