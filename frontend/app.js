@@ -9,18 +9,21 @@ async function request(path, options = {}) {
     signal: AbortSignal.timeout(10000),
     ...options,
   });
-  const result = await response.json();
-
   if (!response.ok) {
-    throw new Error(result.error || `Request failed (${response.status})`);
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result?.error || `Request failed (${response.status})`);
   }
 
-  return result;
+  return response.json();
 }
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
   statusMessage.classList.toggle("error", isError);
+}
+
+function checkboxLabel(title, done) {
+  return done ? `Mark ${title} as not done` : `Mark ${title} as done`;
 }
 
 function renderTasks(tasks) {
@@ -34,7 +37,7 @@ function renderTasks(tasks) {
     item.className = task.done ? "task done" : "task";
     checkbox.type = "checkbox";
     checkbox.checked = task.done;
-    checkbox.setAttribute("aria-label", `Mark ${task.title} as done`);
+    checkbox.setAttribute("aria-label", checkboxLabel(task.title, task.done));
     title.textContent = task.title;
 
     checkbox.addEventListener("change", async () => {
