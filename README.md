@@ -1,8 +1,18 @@
-# Four Hats: Four Tech Careers in One Project
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/dark.png">
+    <img src="docs/logo/light.png" alt="four-hats" width="660">
+  </picture>
+</h1>
 
 You just graduated in Computer Science or a similar major. This course shows you four careers by letting you do the work of each one on a single app. At the end, you have a project on GitHub and a CV full of skills you practiced.
 
 The course is a YouTube series. This repository is the starter code that you fork and build on.
+
+
+![Practice four tech careers on one app](docs/screenshots/overview.webp)
+
+*The picture uses made-up data.*
 
 ## The four roles
 
